@@ -14,10 +14,13 @@ namespace Scenes
         Rectangle guiAreaBounds = {0, 0, WINDOW_WIDTH, 64};
         Vector2 mousePos = GetMousePosition();
 
-        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && !CheckCollisionPointRec(mousePos, guiAreaBounds))
+        if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && !CheckCollisionPointRec(mousePos, guiAreaBounds))
         {
             targetPos = mousePos;
         }
+
+        unstableTrail.Update(unstableDamperPos);
+        exactTrail.Update(exactDamperPos);
 
         unstableDamperPos.x = Damper::LinearUnstable(unstableDamperPos.x, targetPos.x, damping, GetFrameTime());
         DrawCircleLinesV(unstableDamperPos, 6, COLOR_BLUE);
