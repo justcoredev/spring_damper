@@ -29,7 +29,7 @@ file(GLOB_RECURSE SOURCE_FILES CONFIGURE_DEPENDS
 )
 
 file(GLOB_RECURSE HEADER_FILES CONFIGURE_DEPENDS
-    "${CMAKE_SOURCE_DIR}/src/*.hpp"
+    "${CMAKE_SOURCE_DIR}/src/*.h"
 )
 
 add_executable(spring_damper
