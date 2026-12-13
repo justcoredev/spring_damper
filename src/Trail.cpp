@@ -3,20 +3,25 @@
 void Trail::Update(Vector2 position)
 {
     float dt = GetFrameTime();
+    const int oldest = (head - count + MAX_POINTS) % MAX_POINTS;
 
     // Draw points
-
-    for (int i = head; i > 0; i--)
+    for (int i = 1; i < count; i++)
     {
-        int j = i + MAX_POINTS;
-        DrawLine(points[j].x, points[j].y, points[j - 1].x, points[j - 1].y, color);
+        int a = (oldest + i - 1) % MAX_POINTS;
+        int b = (oldest + i) % MAX_POINTS;
+
+        DrawLine(
+            points[a].x, points[a].y,
+            points[b].x, points[b].y,
+            color
+        );
     }
 
     // Move points
-
-    for (int i = head; i >= 0; i--)
+    for (int i = 0; i < count; i++)
     {
-        int j = i + MAX_POINTS;
+        int j = (oldest + i) % MAX_POINTS;
         points[j].x -= vanishingSpeed * dt;
     }
 
@@ -24,10 +29,14 @@ void Trail::Update(Vector2 position)
 
     samplingTimeElapsed += dt;
 
-    if (samplingTimeElapsed >= samplingTime){
+    if (samplingTimeElapsed >= samplingTime)
+    {
         samplingTimeElapsed = 0;
+
         points[head] = position;
-        head = (head++) % MAX_POINTS;
-        if (count < MAX_POINTS) count++;
+        head = (head + 1) % MAX_POINTS;
+
+        if (count < MAX_POINTS)
+            count++;
     }
 }

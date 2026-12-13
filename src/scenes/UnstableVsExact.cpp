@@ -22,10 +22,10 @@ namespace Scenes
         unstableTrail.Update(unstableDamperPos);
         exactTrail.Update(exactDamperPos);
 
-        unstableDamperPos.x = Damper::LinearUnstable(unstableDamperPos.x, targetPos.x, damping, GetFrameTime());
+        unstableDamperPos.y = Damper::LinearUnstable(unstableDamperPos.y, targetPos.y, damping, GetFrameTime());
         DrawCircleLinesV(unstableDamperPos, 6, COLOR_BLUE);
 
-        exactDamperPos.x = Damper::LinearExact(exactDamperPos.x, targetPos.x, damping, GetFrameTime());
+        exactDamperPos.y = Damper::LinearExact(exactDamperPos.y, targetPos.y, damping, GetFrameTime());
         DrawCircleLinesV(exactDamperPos, 8, COLOR_GREEN);
 
         DrawCircleLinesV(targetPos, 4, COLOR_RED);

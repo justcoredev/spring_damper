@@ -22,7 +22,7 @@ FetchContent_Declare(
 )
 
 FetchContent_MakeAvailable(raylib)
-FetchContent_Populate(raygui)
+FetchContent_MakeAvailable(raygui)
 
 file(GLOB_RECURSE SOURCE_FILES CONFIGURE_DEPENDS
     "${CMAKE_SOURCE_DIR}/src/*.cpp"

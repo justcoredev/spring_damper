@@ -23,7 +23,7 @@ namespace Scenes
         float targetFps = 30.0f;
         float damping = 40.0f;
 
-        Trail unstableTrail = Trail(0.1f, 30.0f, COLOR_BLUE);
-        Trail exactTrail = Trail(0.1f, 30.0f, COLOR_GREEN);
+        Trail unstableTrail = Trail(0.01f, 100.0f, COLOR_BLUE);
+        Trail exactTrail = Trail(0.01f, 100.0f, COLOR_GREEN);
     };
 }
