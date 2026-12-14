@@ -24,8 +24,7 @@ public:
     {
         float dt = GetFrameTime();
         t += dt;
-        //if (IsMouseButtonDown(MOUSE_BUTTON_LEFT))
-        //    targetPos = GetMousePosition();
+
         targetPos = {WINDOW_WIDTH * 0.75f, WINDOW_HEIGHT / 2.0f + sinf(t * 4.0f) * 64.0f + 64};
         
         linearPos.y = linearDamper.Step(linearPos.y, targetPos.y, dt);
@@ -38,12 +37,12 @@ public:
         linearTrail.Update(linearPos);
         expTrail.Update(expPos);
 
-        const char* note = 
-            "Blue  - unstable linear damper ( t = damping * dt ).\n"
-            "Green - exact exponential damper ( t = 1 - 1 / (1 - halflife * ft) ^ (-dt / ft) ).\n"
-            "Red - target.\n"
-            "If damping * dt > 1, the naive unstable damper explodes.\n"
-            "Increase damping and decrease target FPS to see the result.\n";
+        const char* note =
+            "Blue  - linear damper (t = damping * dt).\n"
+            "Green - exponential damper ( t = 1 - 1 / (1 - damping * ft) ^ (-dt / ft) ).\n"
+            "Red   - moving target.\n"
+            "Linear damper overshoots when damping * dt > 1.\n"
+            "Increase damping and lower the target FPS to expose the instability.\n";
 
         DrawTextBlock(SELECTION_MENU_WIDTH, 5, note);
 

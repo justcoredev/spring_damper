@@ -34,7 +34,17 @@ void DrawTextBlock(int x, int y, const char* text)
     GuiSetStyle(DEFAULT, TEXT_ALIGNMENT_VERTICAL, previousVerticalAlignment);
 }
 
+int DrawDemoButton(int x, int y, const char* label)
+{
+    Rectangle rect = {(float)x, (float)y, SELECTION_MENU_WIDTH - 10, 16};
+    int b = GuiButton(rect, "");
+    rect.x += 10;
+    GuiDrawText(label, rect, 0, COLOR_GRAY);
+    return b;
+}
+
 #include "demos/dampingDemo.h"
+#include "demos/springDemo.h"
 
 std::unique_ptr<Demo> currentDemo = std::make_unique<DampingDemo>();
 
@@ -50,13 +60,9 @@ int main(int, char**)
 
             currentDemo->Update();
 
-            const char* text = 
-                "Select Demo:\n"
-                "1. Linear vs Exponential damping.\n";
-
-            DrawTextBlock(5, 5, text);
-
-            if (IsKeyPressed(KEY_ONE))  currentDemo = std::make_unique<DampingDemo>();
+            DrawTextBlock(5, 5, "Select Demo:\n");            
+            if(DrawDemoButton(5, 5 + 16,     "1. Linear vs Exponential Damping")) currentDemo = std::make_unique<DampingDemo>();
+            if(DrawDemoButton(5, 5 + 16 * 2, "2. Spring Damper"))                 currentDemo = std::make_unique<SpringDemo>();
 
         EndDrawing();
     }
