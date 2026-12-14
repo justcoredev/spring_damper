@@ -1,11 +1,10 @@
 #pragma once
 
 #include <raylib.h>
-#include <cstddef>
 
 class Trail{
 public:
-    static const int MAX_POINTS = 200;
+    static const int MAX_POINTS = 500;
     int head    = 0;
     int count   = 0;
 
@@ -13,7 +12,7 @@ public:
 
     Trail(float samplingTime, float vanishingSpeed, Color color) : samplingTime(samplingTime), vanishingSpeed(vanishingSpeed), color(color) {}
     void Update(Vector2 position);
-    
+
 private:
     // always initialize class members before use.
     // using an uninitialized member can give silent undefined behavior that's really hard to track...
