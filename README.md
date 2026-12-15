@@ -2,20 +2,28 @@
 
 Interactive C++ demos exploring springs, dampers, physics and animation.
 
-Play in Browser: URL
+**[Play in Browser](URL)**
 
 ## Demos
 
 ### Linear vs Exponential Damping
+Compares frame-rate-dependent linear damping with exponential damping.
+
 ![Damping comparison](public/gifs/damping.gif)
 
 ### Dampers vs Springs
+Demonstrates the difference between direct position damping and velocity-based spring dynamics.
+
 ![Spring comparison](public/gifs/spring.gif)
 
-### Suspension
+### Wheel Suspension Simulation
+Simulates a two-mass suspension system with spring forces and terrain collision.
+
 ![Suspension simulation](public/gifs/suspension.gif)
 
 ### Spring-Based Animation
+Uses spring dynamics for responsive object motion and smooth interactive animations.
+
 ![Spring animation](public/gifs/animation.gif)
 
 ---
