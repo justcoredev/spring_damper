@@ -52,6 +52,17 @@ if(EMSCRIPTEN)
     target_link_options(spring_damper PRIVATE
         "-sASYNCIFY"
         "-sALLOW_MEMORY_GROWTH=1"
-        "--shell-file=${CMAKE_SOURCE_DIR}/web/shell.html"
+        "--shell-file=${CMAKE_SOURCE_DIR}/docs/shell.html"
+    )
+    add_custom_command(TARGET spring_damper POST_BUILD
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+            "$<TARGET_FILE:spring_damper>"
+            "${CMAKE_SOURCE_DIR}/docs/index.html"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+            "$<TARGET_FILE_DIR:spring_damper>/spring_damper.js"
+            "${CMAKE_SOURCE_DIR}/docs/spring_damper.js"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+            "$<TARGET_FILE_DIR:spring_damper>/spring_damper.wasm"
+            "${CMAKE_SOURCE_DIR}/docs/spring_damper.wasm"
     )
 endif()
