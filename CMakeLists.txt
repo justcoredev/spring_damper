@@ -52,6 +52,6 @@ if(EMSCRIPTEN)
     target_link_options(spring_damper PRIVATE
         "-sASYNCIFY"
         "-sALLOW_MEMORY_GROWTH=1"
-        "--shell-file=${raylib_SOURCE_DIR}/src/shell.html"
+        "--shell-file=${CMAKE_SOURCE_DIR}/web/shell.html"
     )
 endif()
