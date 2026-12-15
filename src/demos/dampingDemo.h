@@ -15,8 +15,8 @@ public:
     float damping                   = 1.0f;
     float targetFps                 = 60.0f;
     float t                         = 0.0f;
-    LinearDamper linearDamper       = (damping);
-    ExponentialDamper expDamper     = (damping);
+    UnstableDamper linearDamper     = (damping);
+    ExactDamper expDamper           = (damping);
     Trail linearTrail               = Trail(0.01f, 100.0f, COLOR_BLUE);
     Trail expTrail                  = Trail(0.01f, 100.0f, COLOR_GREEN);
 

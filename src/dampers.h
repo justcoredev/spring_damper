@@ -20,10 +20,10 @@ float squaref(float x)
     return x*x;
 }
 
-class LinearDamper{
+class UnstableDamper{
 public:
     float damping;
-    LinearDamper(float damping) : damping(damping) {}
+    UnstableDamper(float damping) : damping(damping) {}
 
     float Step(float start, float end, float dt)
     {
@@ -31,10 +31,10 @@ public:
     }
 };
 
-class ExponentialDamper{
+class ExactDamper{
 public:
     float halflife;
-    ExponentialDamper(float halflife) : halflife(halflife) {}
+    ExactDamper(float halflife) : halflife(halflife) {}
 
     float Step(float start, float end, float dt, float ft = 1.0f / 60.0f)
     {
@@ -43,15 +43,16 @@ public:
     }
 };
 
-class LinearSpringDamper{
+class UnstableSpring{
 public:
     float damping;
     float stiffness;
-    LinearSpringDamper(float damping, float stiffness) : damping(damping), stiffness(stiffness) {}
+    UnstableSpring(float damping, float stiffness) : damping(damping), stiffness(stiffness) {}
 
     float Step(float value, float target, float dt)
-    {
-        float acceleration = stiffness * (target - value) - damping * velocity;
+    {  
+        float displacement = target - value;
+        float acceleration = stiffness * displacement - damping * velocity;
         velocity += acceleration * dt;
         return value + velocity * dt;
     }
@@ -65,12 +66,12 @@ private:
     float velocity = 0.0f;
 };
 
-class ExactSpringDamper{
+class Spring{
 public:
     float damping;
     float stiffness;
 
-    ExactSpringDamper(float damping, float stiffness) : damping(damping), stiffness(stiffness) {}
+    Spring(float damping, float stiffness) : damping(damping), stiffness(stiffness) {}
 
     float Step(float x, float target, float dt, float eps = 1e-5f)
     {
@@ -118,6 +119,23 @@ public:
         }
         return x;
     }
+
+    void AddVelocity(float v)
+    {
+        this->v += v;
+    }
+
+    float GetAcceleration(float displacement) const
+    {
+        return stiffness * displacement - damping * v;
+    }
+
+    float GetVelocity()
+    {
+        return v;
+    }
+
+
 
 private:
     float v = 0.0f;

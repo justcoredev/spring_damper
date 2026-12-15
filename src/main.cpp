@@ -45,6 +45,7 @@ int DrawDemoButton(int x, int y, const char* label)
 
 #include "demos/dampingDemo.h"
 #include "demos/springDemo.h"
+#include "demos/suspensionDemo.h"
 
 std::unique_ptr<Demo> currentDemo = std::make_unique<DampingDemo>();
 
@@ -61,8 +62,9 @@ int main(int, char**)
             currentDemo->Update();
 
             DrawTextBlock(5, 5, "Select Demo:\n");            
-            if(DrawDemoButton(5, 5 + 16,     "1. Linear vs Exponential Damping")) currentDemo = std::make_unique<DampingDemo>();
-            if(DrawDemoButton(5, 5 + 16 * 2, "2. Spring Damper"))                 currentDemo = std::make_unique<SpringDemo>();
+            if (DrawDemoButton(5, 5 + 16,     "1. Linear vs Exponential Damping")) currentDemo = std::make_unique<DampingDemo>();
+            if (DrawDemoButton(5, 5 + 16 * 2, "2. Spring Damper"))                 currentDemo = std::make_unique<SpringDemo>();
+            if (DrawDemoButton(5, 5 + 16 * 3, "3. Wheel Suspension Model"))        currentDemo = std::make_unique<SuspensionDemo>();
 
         EndDrawing();
     }
