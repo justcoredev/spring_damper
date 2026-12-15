@@ -26,6 +26,11 @@ Uses spring dynamics for responsive object motion and smooth interactive animati
 
 ![Spring animation](public/gifs/animation.gif)
 
+## With Thanks To
+
+- [Spring-It-On: The Game Developer's Spring-Roll-Call (article)](https://theorangeduck.com/page/spring-roll-call)
+- [Toyful Games - Making Custom Car Physics in Unity (for Very Very Valet) (YouTube video)](https://www.youtube.com/watch?v=CdPYlj5uZeI)
+
 ---
 
 Built with C++ and [raylib](https://www.raylib.com/).
