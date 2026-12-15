@@ -2,7 +2,7 @@
 
 Interactive C++ demos exploring springs, dampers, physics and animation.
 
-**[Play in Browser](URL)**
+**[Play in Browser](https://justcoredev.github.io/spring_damper/)**
 
 ## Demos
 
