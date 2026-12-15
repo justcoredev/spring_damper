@@ -2,6 +2,10 @@ cmake_minimum_required(VERSION 3.24...3.30)
 
 project(spring_damper VERSION 0.1.0 LANGUAGES C CXX)
 
+if(EMSCRIPTEN)
+    set(PLATFORM "Web" CACHE STRING "raylib target platform" FORCE)
+endif()
+
 include(FetchContent)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -37,5 +41,17 @@ add_executable(spring_damper
     ${HEADER_FILES}
 )
 
-target_include_directories(spring_damper PRIVATE "${raygui_SOURCE_DIR}/src")
+target_include_directories(spring_damper PRIVATE
+    "${CMAKE_SOURCE_DIR}/src"
+    "${raygui_SOURCE_DIR}/src"
+)
 target_link_libraries(spring_damper PRIVATE raylib)
+
+if(EMSCRIPTEN)
+    set_target_properties(spring_damper PROPERTIES SUFFIX ".html")
+    target_link_options(spring_damper PRIVATE
+        "-sASYNCIFY"
+        "-sALLOW_MEMORY_GROWTH=1"
+        "--shell-file=${raylib_SOURCE_DIR}/src/shell.html"
+    )
+endif()

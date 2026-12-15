@@ -87,3 +87,4 @@ $RECYCLE.BIN/
 *.vsix
 
 [Bb]uild/
+/build-web/

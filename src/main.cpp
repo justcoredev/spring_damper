@@ -52,7 +52,7 @@ std::unique_ptr<Demo> currentDemo = std::make_unique<DampingDemo>();
 
 int main(int, char**)
 {
-    InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "Spring Damper");
+    InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "Spring Damper Demos");
 
     while (!WindowShouldClose())
     {
@@ -65,7 +65,7 @@ int main(int, char**)
             DrawTextBlock(5, 5, "Select Demo:\n");            
             if (DrawDemoButton(5, 5 + 16,     "1. Linear vs Exponential Damping")) currentDemo = std::make_unique<DampingDemo>();
             if (DrawDemoButton(5, 5 + 16 * 2, "2. Spring Damper"))                 currentDemo = std::make_unique<SpringDemo>();
-            if (DrawDemoButton(5, 5 + 16 * 3, "3. Wheel Suspension Model"))        currentDemo = std::make_unique<SuspensionDemo>();
+            if (DrawDemoButton(5, 5 + 16 * 3, "3. Wheel Suspension Simulation"))   currentDemo = std::make_unique<SuspensionDemo>();
             if (DrawDemoButton(5, 5 + 16 * 4, "4. Application in Animation"))      currentDemo = std::make_unique<AnimationDemo>();
 
         EndDrawing();

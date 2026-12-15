@@ -1,4 +1,4 @@
-#include "Trail.h"
+#include "trail.h"
 
 void Trail::Update(Vector2 position)
 {
