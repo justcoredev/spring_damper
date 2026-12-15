@@ -14,9 +14,13 @@ public:
     {
         shapes.push_back(std::make_unique<Box>(Vector2{320.0f, 260.0f}, 32.0f, 32.0f));
         shapes.push_back(std::make_unique<Circle>(Vector2{440.0f, 260.0f}, 16.0f));
+        for (int i = 0; i < 6; ++i)
+        {
+            AddRandomShape();
+        }
     }
 
-    float impulseScale = 4.0f;
+    float impulseScale = 10.0f;
     float followerDamping = 8.0f;
     float followerStiffness = 72.6f;
     Spring followerSpringX {followerDamping, followerStiffness};
@@ -66,7 +70,7 @@ public:
             "and other gameplay interactions, making things feel more polished.\n";
 
         DrawTextBlock(SELECTION_MENU_WIDTH, 5, note);
-        DrawSlider({WINDOW_WIDTH - 200, 85 + 16, 160, 16}, "Impulse scale", TextFormat("%.1f", impulseScale), &impulseScale, 0.1f, 10.0f);
+        DrawSlider({WINDOW_WIDTH - 200, 85 + 16, 160, 16}, "Impulse scale", TextFormat("%.1f", impulseScale), &impulseScale, 0.1f, 20.0f);
         DrawSlider({WINDOW_WIDTH - 200, 101 + 16, 160, 16}, "Follower damping", TextFormat("%.1f", followerDamping), &followerDamping, 0.0f, 30.0f);
         DrawSlider({WINDOW_WIDTH - 200, 117 + 16, 160, 16}, "Follower stiffness", TextFormat("%.1f", followerStiffness), &followerStiffness, 1.0f, 120.0f);
 
