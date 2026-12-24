@@ -2,6 +2,8 @@
 
 Interactive C++ demos exploring springs, dampers, physics and animation.
 
+Motivation: To explore frame-rate-independent calculations, spring and damping dynamics, and their practical applications in physics simulation and animation.
+
 **[Play in Browser](https://justcoredev.github.io/spring_damper/)**
 
 ## Demos
